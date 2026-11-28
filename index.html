@@ -1,466 +1,396 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Conheça a Nova Voz, chapa candidata ao Grêmio Estudantil 2027. Confira nossas propostas, integrantes e objetivos.">
-
+    <meta name="description" content="Conheça a Nova Voz, chapa candidata ao Grêmio Estudantil 2027. Confira as propostas individuais e os integrantes.">
     <meta name="theme-color" content="#082b70">
-
     <title>Nova Voz | Grêmio Estudantil 2027</title>
 
-    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-<script src="script.js"></script>
+
+    <!-- Animações e avatar padrão: funcionam sem precisar de fotos dos integrantes. -->
+    <style>
+        html { scroll-behavior: smooth; }
+        .member-photo {
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: linear-gradient(145deg, #eaf1ff, #d7e4ff);
+            color: #082b70;
+        }
+        .member-avatar {
+            width: 100%;
+            height: 100%;
+            min-height: 170px;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle at 50% 35%, #ffffff 0 22%, transparent 23%),
+                        linear-gradient(145deg, #edf3ff, #dce8ff);
+            color: #082b70;
+        }
+        .member-avatar i { font-size: 4.3rem; opacity: .82; }
+        .proposal-person {
+            margin-top: 58px;
+            scroll-margin-top: 105px;
+        }
+        .proposal-person:first-of-type { margin-top: 35px; }
+        .proposal-person-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .proposal-person-heading .proposal-category-icon {
+            flex: 0 0 58px;
+        }
+        .proposal-person-heading h3 { margin: 3px 0 5px; }
+        .proposal-person-heading p { margin: 0; }
+        .proposal-unavailable {
+            border: 1px dashed rgba(8,43,112,.28);
+            border-radius: 16px;
+            padding: 24px;
+            background: rgba(8,43,112,.035);
+            color: #52617b;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .proposal-unavailable > i { font-size: 1.5rem; color: #082b70; }
+        .proposal-unavailable strong { display: block; color: #082b70; margin-bottom: 4px; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
 </head>
 
 <body>
-
-    <!-- CABEÇALHO -->
-    <header class="header" id="inicio">
-
-        <div class="container header-container">
-
-            <a href="#inicio" class="logo">
-                <img src="IMG-20261117-WA0177.jpg" alt="Logo da chapa Nova Voz">
-                <div class="logo-text">
-                    <strong>Nova Voz</strong>
-                    <span>Grêmio Estudantil 2027</span>
-                </div>
-            </a>
-
-            <nav class="navbar" id="navbar">
-
-                <a href="#inicio" class="nav-link active">Início</a>
-
-                <a href="#sobre" class="nav-link">Sobre</a>
-
-                <a href="#propostas" class="nav-link">Propostas</a>
-
-                <a href="#integrantes" class="nav-link">Integrantes</a>
-
-                <a href="#contato" class="nav-link">Contato</a>
-
-            </nav>
-
-            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
-        </div>
-
-    </header>
-
-
-    <main>
-
-        <!-- APRESENTAÇÃO -->
-        <section class="hero">
-
-            <div class="container hero-container">
-
-                <div class="hero-content">
-
-                    <span class="hero-tag">
-                        <i class="fa-solid fa-star"></i>
-                        GRÊMIO ESTUDANTIL 2027
-                    </span>
-
-                    <h1>
-                        Uma nova voz.
-                        <span>Novas possibilidades.</span>
-                    </h1>
-
-                    <p>
-                        Representatividade, compromisso e participação.
-                        Conheça a Nova Voz e descubra nossas ideias para
-                        construir uma comunidade escolar mais participativa.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#propostas" class="btn btn-primary">
-                            Conheça nossas propostas
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-
-                        <a href="#sobre" class="btn btn-secondary">
-                            Conheça a chapa
-                        </a>
-
-                    </div>
-
-                    <div class="hero-info">
-
-                        <div class="info-item">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Representatividade</span>
-                        </div>
-
-                        <div class="info-item">
-                            <i class="fa-solid fa-lightbulb"></i>
-                            <span>Novas ideias</span>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-image">
-
-                    <div class="hero-image-decoration"></div>
-
-                    <img src="IMG-20261117-WA0177.jpg" alt="Logo Nova Voz">
-
-                    <div class="hero-image-caption">
-                        <span>GRÊMIO ESTUDANTIL</span>
-                        <strong>2027</strong>
-                    </div>
-
-                </div>
-
+<header class="header" id="inicio">
+    <div class="container header-container">
+        <a href="#inicio" class="logo">
+            <img src="IMG-20261117-WA0177.jpg" alt="Logo da chapa Nova Voz">
+            <div class="logo-text">
+                <strong>Nova Voz</strong>
+                <span>Grêmio Estudantil 2027</span>
             </div>
+        </a>
 
-            <div class="hero-bottom-decoration"></div>
+        <nav class="navbar" id="navbar">
+            <a href="#inicio" class="nav-link active">Início</a>
+            <a href="#sobre" class="nav-link">Sobre</a>
+            <a href="#propostas" class="nav-link">Propostas</a>
+            <a href="#integrantes" class="nav-link">Integrantes</a>
+            <a href="#contato" class="nav-link">Contato</a>
+        </nav>
 
-        </section>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
 
-
-        <!-- SOBRE -->
-        <section class="about section" id="sobre">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-subtitle">QUEM SOMOS</span>
-
-                    <h2>
-                        Mais que uma chapa,
-                        <span>uma representação.</span>
-                    </h2>
-
-                    <p>
-                        Conheça a proposta que inspira a Nova Voz e
-                        os princípios que orientam nossa candidatura
-                        ao Grêmio Estudantil 2027.
-                    </p>
-
+<main>
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <span class="hero-tag"><i class="fa-solid fa-star"></i> GRÊMIO ESTUDANTIL 2027</span>
+                <h1>Uma nova voz. <span>Novas possibilidades.</span></h1>
+                <p>Representatividade, compromisso e participação. Conheça a Nova Voz e descubra nossas ideias para construir uma comunidade escolar mais participativa.</p>
+                <div class="hero-buttons">
+                    <a href="#propostas" class="btn btn-primary">Conheça nossas propostas <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#sobre" class="btn btn-secondary">Conheça a chapa</a>
                 </div>
-
-
-                <div class="about-content">
-
-                    <div class="about-text">
-
-                        <h3>O que é a Nova Voz?</h3>
-
-                        <p>
-                            A Nova Voz nasce com o propósito de fortalecer
-                            a participação estudantil, incentivar o diálogo
-                            e ampliar os espaços de representação dentro
-                            da comunidade escolar.
-                        </p>
-
-                        <p>
-                            Acreditamos que cada estudante tem ideias,
-                            opiniões e contribuições importantes para
-                            construir uma escola cada vez melhor.
-                        </p>
-
-                    </div>
-
-
-                    <div class="about-highlight">
-
-                        <i class="fa-solid fa-bullseye"></i>
-
-                        <h3>Nosso propósito</h3>
-
-                        <p>
-                            Dar espaço às ideias, fortalecer a união
-                            e representar os estudantes com responsabilidade.
-                        </p>
-
-                    </div>
-
+                <div class="hero-info">
+                    <div class="info-item"><i class="fa-solid fa-users"></i><span>Representatividade</span></div>
+                    <div class="info-item"><i class="fa-solid fa-lightbulb"></i><span>Novas ideias</span></div>
                 </div>
-
             </div>
-
-        </section>
-
-
-        <!-- PROPOSTAS -->
-        <section class="proposals section" id="propostas">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-subtitle">NOSSOS COMPROMISSOS</span>
-
-                    <h2>
-                        Ideias que podem
-                        <span>fazer a diferença.</span>
-                    </h2>
-
-                    <p>
-                        Conheça as propostas apresentadas pela
-                        chapa Nova Voz para o Grêmio Estudantil 2027.
-                    </p>
-
-                </div>
-
-
-                <div class="proposals-grid">
-
-                    <article class="proposal-card">
-
-                        <div class="proposal-icon">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-
-                        <span class="proposal-number">01</span>
-
-                        <h3>Educação</h3>
-
-                        <p>
-                            Espaço reservado para apresentar as propostas
-                            relacionadas à educação e ao desenvolvimento
-                            acadêmico dos estudantes.
-                        </p>
-
-                    </article>
-
-
-                    <article class="proposal-card">
-
-                        <div class="proposal-icon">
-                            <i class="fa-solid fa-futbol"></i>
-                        </div>
-
-                        <span class="proposal-number">02</span>
-
-                        <h3>Esporte e lazer</h3>
-
-                        <p>
-                            Espaço reservado para apresentar as iniciativas
-                            esportivas, recreativas e de integração estudantil.
-                        </p>
-
-                    </article>
-
-
-                    <article class="proposal-card">
-
-                        <div class="proposal-icon">
-                            <i class="fa-solid fa-palette"></i>
-                        </div>
-
-                        <span class="proposal-number">03</span>
-
-                        <h3>Cultura</h3>
-
-                        <p>
-                            Espaço reservado para propostas de valorização
-                            cultural, eventos e manifestações artísticas.
-                        </p>
-
-                    </article>
-
-
-                    <article class="proposal-card">
-
-                        <div class="proposal-icon">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
-
-                        <span class="proposal-number">04</span>
-
-                        <h3>Participação estudantil</h3>
-
-                        <p>
-                            Espaço reservado para iniciativas que aproximem
-                            os estudantes das decisões e atividades escolares.
-                        </p>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- INTEGRANTES -->
-        <section class="members section" id="integrantes">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-subtitle">NOSSA EQUIPE</span>
-
-                    <h2>
-                        Quem está por trás
-                        <span>da Nova Voz?</span>
-                    </h2>
-
-                    <p>
-                        Conheça os estudantes que compõem a chapa
-                        candidata ao Grêmio Estudantil 2027.
-                    </p>
-
-                </div>
-
-
-                <div class="members-grid">
-
-                    <!-- INTEGRANTE 1 -->
-                    <article class="member-card">
-
-                        <div class="member-photo">
-                            <img src="assets/img/integrante-1.jpg" alt="Foto do integrante 1">
-                        </div>
-
-                        <div class="member-info">
-                            <span>Presidência</span>
-                            <h3>Nome do integrante</h3>
-                            <p>Chapa Nova Voz</p>
-                        </div>
-
-                    </article>
-
-
-                    <!-- INTEGRANTE 2 -->
-                    <article class="member-card">
-
-                        <div class="member-photo">
-                            <img src="assets/img/integrante-2.jpg" alt="Foto do integrante 2">
-                        </div>
-
-                        <div class="member-info">
-                            <span>Vice-presidência</span>
-                            <h3>Nome do integrante</h3>
-                            <p>Chapa Nova Voz</p>
-                        </div>
-
-                    </article>
-
-
-                    <!-- INTEGRANTE 3 -->
-                    <article class="member-card">
-
-                        <div class="member-photo">
-                            <img src="assets/img/integrante-3.jpg" alt="Foto do integrante 3">
-                        </div>
-
-                        <div class="member-info">
-                            <span>Secretaria</span>
-                            <h3>Nome do integrante</h3>
-                            <p>Chapa Nova Voz</p>
-                        </div>
-
-                    </article>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CHAMADA FINAL -->
-        <section class="final-cta">
-
-            <div class="container final-cta-content">
-
-                <span>GRÊMIO ESTUDANTIL 2027</span>
-
-                <h2>
-                    Toda grande mudança
-                    começa com uma voz.
-                </h2>
-
-                <p>
-                    Nova Voz. Novas ideias. Um novo caminho.
-                </p>
-
-                <a href="#propostas" class="btn btn-light">
-                    Conheça nossas propostas
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- RODAPÉ -->
-    <footer class="footer" id="contato">
-
-        <div class="container footer-container">
-
-            <div class="footer-brand">
-
+            <div class="hero-image reveal">
+                <div class="hero-image-decoration"></div>
                 <img src="IMG-20261117-WA0177.jpg" alt="Logo Nova Voz">
-                <div>
-                    <h3>Nova Voz</h3>
-                    <span>Grêmio Estudantil 2027</span>
-                </div>
-
+                <div class="hero-image-caption"><span>GRÊMIO ESTUDANTIL</span><strong>2027</strong></div>
             </div>
-
-
-            <div class="footer-description">
-
-                <p>
-                    Representatividade, compromisso e participação
-                    para construir novas possibilidades.
-                </p>
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-                <p>
-                    © 2027 Nova Voz. Todos os direitos reservados.
-                </p>
-
-                <span>
-                    Feito para o Grêmio Estudantil.
-                </span>
-
-            </div>
-
         </div>
+        <div class="hero-bottom-decoration"></div>
+    </section>
 
-    </footer>
+    <section class="about section" id="sobre">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="section-subtitle">QUEM SOMOS</span>
+                <h2>Mais que uma chapa, <span>uma representação.</span></h2>
+                <p>Conheça a proposta que inspira a Nova Voz e os princípios que orientam nossa candidatura ao Grêmio Estudantil 2027.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <h3>O que é a Nova Voz?</h3>
+                    <p>A Nova Voz nasce com o propósito de fortalecer a participação estudantil, incentivar o diálogo e ampliar os espaços de representação dentro da comunidade escolar.</p>
+                    <p>Acreditamos que cada estudante tem ideias, opiniões e contribuições importantes para construir uma escola cada vez melhor.</p>
+                </div>
+                <div class="about-highlight reveal">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h3>Nosso propósito</h3>
+                    <p>Dar espaço às ideias, fortalecer a união e representar os estudantes com responsabilidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="proposals section" id="propostas">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="section-subtitle">NOSSOS COMPROMISSOS</span>
+                <h2>Propostas de <span>cada integrante.</span></h2>
+                <p>As ideias estão organizadas por responsável, para que todos saibam quem apresentou cada iniciativa.</p>
+            </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+            <div class="proposal-navigation reveal">
+                <a href="#propostas-gabriel" class="proposal-nav-link"><i class="fa-solid fa-book-open"></i> Gabriel</a>
+                <a href="#propostas-hadassa" class="proposal-nav-link"><i class="fa-solid fa-heart-pulse"></i> Hadassa</a>
+                <a href="#propostas-miguel" class="proposal-nav-link"><i class="fa-solid fa-earth-americas"></i> Miguel</a>
+                <a href="#propostas-arthur" class="proposal-nav-link"><i class="fa-solid fa-trophy"></i> Arthur</a>
+                <a href="#propostas-davi" class="proposal-nav-link"><i class="fa-solid fa-radio"></i> Davi</a>
+            </div>
 
+            <!-- GABRIEL -->
+            <section class="proposal-person" id="propostas-gabriel">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div>
+                        <span class="section-subtitle">GABRIEL · 2º D</span>
+                        <h3>Diretoria de Políticas Educacionais</h3>
+                        <p>Aprendizagem, colaboração e preparação acadêmica.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal">
+                        <div class="proposal-icon"><i class="fa-solid fa-laptop"></i></div><span class="proposal-number">01</span>
+                        <h3>Site da escola</h3>
+                        <p>Criar dois espaços digitais: um ambiente por turma para compartilhar anotações, resumos e materiais de estudo; e um chat geral para aproximar estudantes das 1ª, 2ª e 3ª séries. O Grêmio ajudaria a organizar e moderar os espaços, com acompanhamento e apoio da coordenação.</p>
+                    </article>
+                    <article class="proposal-card reveal">
+                        <div class="proposal-icon"><i class="fa-solid fa-pen-nib"></i></div><span class="proposal-number">02</span>
+                        <h3>Oficina de Redação</h3>
+                        <p>Organizar uma oficina voltada especialmente às terceiras séries, com prática de redação e devolutivas individuais, apontando erros e aspectos que precisam de melhoria. Também haverá uma devolutiva coletiva sobre os erros mais frequentes, com possibilidade de participação dos professores.</p>
+                    </article>
+                    <article class="proposal-card reveal">
+                        <div class="proposal-icon"><i class="fa-solid fa-square-root-variable"></i></div><span class="proposal-number">03</span>
+                        <h3>Turma Avançada de Matemática</h3>
+                        <p>Formar um grupo opcional para estudantes interessados em aprofundar os conhecimentos matemáticos e se preparar para vestibulares mais conteudistas, como ITA, IME e ESA. O Grêmio buscaria organizar o ambiente e reunir materiais, com possibilidade de supervisão dos professores.</p>
+                    </article>
+                    <article class="proposal-card reveal">
+                        <div class="proposal-icon"><i class="fa-solid fa-chalkboard-user"></i></div><span class="proposal-number">04</span>
+                        <h3>Mural de Dicas</h3>
+                        <p>Instalar um mural em uma área movimentada da escola com dicas de redação, repertórios e conteúdos das disciplinas. Professores também poderão contribuir com orientações e expectativas de suas matérias, enquanto o Grêmio ficará responsável pela montagem e atualização.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- HADASSA -->
+            <section class="proposal-person" id="propostas-hadassa">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div>
+                        <span class="section-subtitle">HADASSA · 1º C</span>
+                        <h3>Diretoria de Saúde</h3>
+                        <p>Informação, prevenção, acolhimento e qualidade de vida.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-calendar-check"></i></div><span class="proposal-number">01</span><h3>Campanhas mensais de conscientização</h3><p>Promover campanhas educativas ao longo do ano, abordando temas relacionados à prevenção de doenças, ao autocuidado e à qualidade de vida.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-brain"></i></div><span class="proposal-number">02</span><h3>Promoção da saúde mental</h3><p>Desenvolver atividades que incentivem o cuidado com a saúde mental, proporcionando momentos de acolhimento, escuta, conscientização e bem-estar emocional.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-droplet"></i></div><span class="proposal-number">03</span><h3>Incentivo à doação de sangue</h3><p>Realizar campanhas de conscientização sobre a importância da doação de sangue, incentivando a solidariedade e o engajamento da comunidade escolar.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-ribbon"></i></div><span class="proposal-number">04</span><h3>Ações temáticas de promoção da saúde</h3><p>Desenvolver ações educativas em campanhas como Agosto Lilás, Setembro Amarelo, Outubro Rosa e no mês de combate ao bullying, promovendo informação, prevenção e reflexão.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-stethoscope"></i></div><span class="proposal-number">05</span><h3>Dia da Saúde — Maio</h3><p>Promover um evento especial em alusão ao mês da Enfermagem, com estações temáticas e atividades interativas. As turmas do curso técnico em Enfermagem poderão compartilhar conhecimentos e orientações, em um formato semelhante ao Anatomy Day.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-kit-medical"></i></div><span class="proposal-number">06</span><h3>Continuidade das orientações em primeiros socorros</h3><p>Dar continuidade às atividades de orientação e capacitação em primeiros socorros, ampliando o conhecimento dos estudantes sobre como agir diante de situações de emergência.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-bed"></i></div><span class="proposal-number">07</span><h3>Continuidade da Sala do Sono</h3><p>Manter a Sala do Sono durante o horário de almoço, oferecendo aos estudantes um espaço adequado para descanso e recuperação das energias.</p></article>
+                </div>
+            </section>
+
+            <!-- MIGUEL -->
+            <section class="proposal-person" id="propostas-miguel">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <div>
+                        <span class="section-subtitle">MIGUEL · 1º C</span>
+                        <h3>Diretoria de Políticas Étnico-raciais</h3>
+                        <p>Identidade, ancestralidade, valorização e respeito.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-images"></i></div><span class="proposal-number">01</span><h3>Galeria da Ancestralidade</h3><p>Criar um espaço físico com fotografias, frases e biografias de personalidades negras e indígenas importantes para a história brasileira e mundial.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-hand-sparkles"></i></div><span class="proposal-number">02</span><h3>Meu Cabelo, Minha História</h3><p>Promover um dia voltado à valorização dos cabelos crespos, cacheados, trançados e de diferentes características étnicas, contando também com a participação de uma trancista.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-ear-listen"></i></div><span class="proposal-number">03</span><h3>Escuta Antirracista</h3><p>Criar uma caixa física para que estudantes possam relatar situações de discriminação e compartilhar experiências, promovendo escuta, acolhimento e conscientização.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-feather"></i></div><span class="proposal-number">04</span><h3>Semana da Valorização dos Povos Originários</h3><p>Realizar eventos e atividades voltadas à cultura indígena, valorizando os povos originários, suas histórias, tradições e contribuições, fortalecendo o conhecimento e o respeito às nossas origens.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><span class="proposal-number">05</span><h3>Semana da Consciência Negra</h3><p>Promover eventos e dinâmicas voltadas à valorização da cultura afro-brasileira, com palestras, desfiles, rodas de conversa, pinturas e diversas outras atividades.</p></article>
+                </div>
+            </section>
+
+            <!-- ARTHUR -->
+            <section class="proposal-person" id="propostas-arthur">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div>
+                        <span class="section-subtitle">ARTHUR · 2º B</span>
+                        <h3>Diretoria de Esportes</h3>
+                        <p>Esporte, integração, organização e movimento.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-calendar-days"></i></div><span class="proposal-number">01</span><h3>Horários organizados de uso da quadra</h3><p>Criar um cronograma fixo para utilização da quadra, inclusive após as aulas, em horários limitados e supervisionados, evitando conflitos e garantindo organização.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-volleyball"></i></div><span class="proposal-number">02</span><h3>Empréstimo de materiais esportivos</h3><p>Criar um sistema simples de empréstimo de bolas e coletes durante os intervalos, com devolução obrigatória ao final da utilização.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-stopwatch"></i></div><span class="proposal-number">03</span><h3>Mini torneios nos intervalos</h3><p>Realizar jogos rápidos, de 5 a 10 minutos, em formatos dinâmicos, com modalidades como futsal, queimada, basquete 3x3, handebol e outras.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-people-group"></i></div><span class="proposal-number">04</span><h3>Monitoria esportiva</h3><p>Selecionar estudantes responsáveis pela organização de filas e jogos, cuidado com os materiais e respeito às regras, incentivando a autogestão e a participação.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-person-running"></i></div><span class="proposal-number">05</span><h3>Intervalo Ativo</h3><p>Incentivar atividades físicas leves e voluntárias durante o recreio, contribuindo para a saúde, a redução do estresse e o bem-estar dos estudantes.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-shield-halved"></i></div><span class="proposal-number">06</span><h3>Regras de uso da quadra</h3><p>Estabelecer, junto à escola, regras básicas de utilização da quadra, incluindo respeito, proibição de brigas e cuidado com os equipamentos esportivos.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-medal"></i></div><span class="proposal-number">07</span><h3>Copa AN — Intercursos</h3><p>Realizar uma copa de futsal e vôlei entre os cursos, incentivando a participação dos estudantes, a integração e a competição amigável.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div><span class="proposal-number">08</span><h3>Competições de pingue-pongue</h3><p>Criar competições de tênis de mesa para que os estudantes interessados na modalidade tenham seu espaço de participação e diversão.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-calendar-week"></i></div><span class="proposal-number">09</span><h3>Torneios entre séries e cursos</h3><p>Promover torneios em uma semana do mês, com confrontos entre séries do mesmo curso e disputas entre os vencedores de diferentes cursos.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-venus"></i></div><span class="proposal-number">10</span><h3>Mais meninas no esporte</h3><p>Incentivar a participação feminina no esporte escolar, ampliando modalidades como futsal, vôlei e handebol, promovendo inclusão, igualdade, autoestima e trabalho em equipe.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-basketball"></i></div><span class="proposal-number">11</span><h3>Novos materiais esportivos</h3><p>Buscar novos materiais para o esporte e lazer dos estudantes, incluindo bolas de handebol, futsal e vôlei, coletes para os rachas e placar para marcar os pontos das equipes.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-table"></i></div><span class="proposal-number">12</span><h3>Melhorias no pingue-pongue</h3><p>Buscar melhorias para a mesa de tênis de mesa e conseguir novas raquetes e bolas, incentivando a prática e a participação dos estudantes.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-camera"></i></div><span class="proposal-number">13</span><h3>Arbitragem e cobertura esportiva</h3><p>Buscar pessoas capacitadas para apitar partidas em eventos esportivos, como os interclasses, e fotógrafos para registrar e divulgar os momentos dos atletas.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-gift"></i></div><span class="proposal-number">14</span><h3>Copas mensais e premiações</h3><p>Realizar atividades esportivas mensais durante os intervalos de almoço, com diferentes modalidades e brindes para as salas vencedoras e os jogadores participantes.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-face-smile"></i></div><span class="proposal-number">15</span><h3>Esporte em dias especiais</h3><p>Promover atividades atrativas em datas especiais, como o Dia do Estudante, envolvendo não apenas os atletas, mas também suas salas, em momentos de diversão e integração.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-calendar-star"></i></div><span class="proposal-number">16</span><h3>Dias dedicados ao esporte</h3><p>Celebrar o Dia Internacional do Esporte para o Desenvolvimento e a Paz, em 6 de abril, e o Dia Olímpico, em 23 de junho, com jogos e atividades como futsal e vôlei.</p></article>
+                </div>
+            </section>
+
+            <!-- DAVI -->
+            <section class="proposal-person" id="propostas-davi">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-radio"></i></div>
+                    <div>
+                        <span class="section-subtitle">DAVI · 2º A</span>
+                        <h3>Diretoria de Comunicação</h3>
+                        <p>Informação que conecta e aproxima os estudantes.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-microphone"></i></div><span class="proposal-number">01</span><h3>Rádio Nobre</h3><p>Tornar a rádio mais ativa, promovendo entretenimento e momentos de descontração. As dedicatórias, músicas e sugestões dos estudantes serão realizadas com o apoio da coordenação e da comunidade escolar.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><span class="proposal-number">02</span><h3>Não Perca</h3><p>Criar publicações sobre acontecimentos que estudantes possam ter perdido, com descrições, fotos e vídeos dos momentos, divulgados no Instagram do Grêmio e no jornal escolar.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-newspaper"></i></div><span class="proposal-number">03</span><h3>Dia das Notícias</h3><p>Distribuir jornais físicos nas salas, relatando eventos e ações do Grêmio, garantindo que também tenham acesso às informações os estudantes que não acompanham as redes sociais.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-brands fa-instagram"></i></div><span class="proposal-number">04</span><h3>Instagram mais interativo</h3><p>Deixar o Instagram do Grêmio mais ativo, temático e interativo, ampliando a participação dos estudantes e abrindo espaço para sugestões por meio das mensagens diretas.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-tv"></i></div><span class="proposal-number">05</span><h3>Telejornal</h3><p>Comunicar eventos e assuntos importantes por meio de vídeos em formato de telejornal, com notícias, novidades, informações e cobertura de acontecimentos em uma linguagem descontraída.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-clipboard-list"></i></div><span class="proposal-number">06</span><h3>Enquetes físicas</h3><p>Realizar pesquisas presenciais nas salas, ouvindo os estudantes sobre eventos, atividades e decisões, para garantir a participação de quem não utiliza ou não interage frequentemente nas redes sociais.</p></article>
+                </div>
+            </section>
+
+            <!-- PROPOSTAS AINDA NÃO ENVIADAS -->
+            <section class="proposal-person" id="propostas-pendentes">
+                <div class="proposal-person-heading reveal">
+                    <div class="proposal-category-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div>
+                        <span class="section-subtitle">ATUALIZAÇÃO DAS PROPOSTAS</span>
+                        <h3>Propostas ainda não informadas</h3>
+                        <p>As propostas individuais abaixo ainda não foram recebidas para publicação.</p>
+                    </div>
+                </div>
+                <div class="proposals-grid">
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-user-tie"></i></div><h3>Isabella — Presidência</h3><p>Propostas indisponíveis no momento. Aguardando envio.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-user-tie"></i></div><h3>Carmem — Vice-presidência</h3><p>Propostas indisponíveis no momento. Aguardando envio.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-people-arrows-left-right"></i></div><h3>Isabela — Diversidade de Gênero</h3><p>Propostas indisponíveis no momento. Aguardando envio.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-hands-holding-circle"></i></div><h3>Ryana — Políticas Sociais</h3><p>Propostas indisponíveis no momento. Aguardando envio.</p></article>
+                    <article class="proposal-card reveal"><div class="proposal-icon"><i class="fa-solid fa-palette"></i></div><h3>Glória — Cultura</h3><p>Propostas indisponíveis no momento. Aguardando envio.</p></article>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <section class="members section" id="integrantes">
+        <div class="container">
+            <div class="section-heading reveal">
+                <span class="section-subtitle">NOSSA EQUIPE</span>
+                <h2>Quem está por trás <span>da Nova Voz?</span></h2>
+                <p>Conheça os estudantes que compõem a chapa candidata ao Grêmio Estudantil 2027.</p>
+            </div>
+
+            <div class="members-grid">
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Presidente</span><h3>Isabella</h3><p>2º C · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Vice-presidente</span><h3>Carmem</h3><p>2º C · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretor de Comunicação</span><h3>Davi</h3><p>2º A · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretor de Políticas Educacionais</span><h3>Gabriel</h3><p>2º D · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretora de Diversidade de Gênero</span><h3>Isabela</h3><p>2º A · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretor de Políticas Étnico-raciais</span><h3>Miguel</h3><p>1º C · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretora de Saúde</span><h3>Hadassa</h3><p>1º C · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretora de Políticas Sociais</span><h3>Ryana</h3><p>1º A · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretora de Cultura</span><h3>Glória</h3><p>1º A · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Diretor de Esportes</span><h3>Arthur</h3><p>2º B · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Tesoureira Geral</span><h3>Giulia</h3><p>1º B · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Foto não disponibilizada"><i class="fa-solid fa-user"></i></div></div><div class="member-info"><span>Secretária Geral</span><h3>Jádilla</h3><p>1º D · Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Integrante a definir"><i class="fa-solid fa-user-plus"></i></div></div><div class="member-info"><span>Suplente</span><h3>Em definição</h3><p>Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Integrante a definir"><i class="fa-solid fa-user-plus"></i></div></div><div class="member-info"><span>Primeiro Tesoureiro</span><h3>Em definição</h3><p>Nova Voz</p></div></article>
+                <article class="member-card reveal"><div class="member-photo"><div class="member-avatar" aria-label="Integrante a definir"><i class="fa-solid fa-user-plus"></i></div></div><div class="member-info"><span>Primeiro Secretário</span><h3>Em definição</h3><p>Nova Voz</p></div></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container final-cta-content reveal">
+            <span>GRÊMIO ESTUDANTIL 2027</span>
+            <h2>Toda grande mudança começa com uma voz.</h2>
+            <p>Nova Voz. Novas ideias. Um novo caminho.</p>
+            <a href="#propostas" class="btn btn-light">Conheça nossas propostas <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer" id="contato">
+    <div class="container footer-container">
+        <div class="footer-brand">
+            <img src="IMG-20261117-WA0177.jpg" alt="Logo Nova Voz">
+            <div><h3>Nova Voz</h3><span>Grêmio Estudantil 2027</span></div>
+        </div>
+        <div class="footer-description"><p>Representatividade, compromisso e participação para construir novas possibilidades.</p></div>
+        <div class="footer-bottom">
+            <p>© 2027 Nova Voz. Todos os direitos reservados.</p>
+            <span>Feito para o Grêmio Estudantil.</span>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    // Anima os elementos conforme entram na tela.
+    (function () {
+        const elements = document.querySelectorAll(
+            '.section-heading, .about-text, .about-highlight, .proposal-person-heading, .proposal-card, .member-card, .hero-content, .hero-image, .final-cta-content'
+        );
+        elements.forEach(element => element.classList.add('reveal'));
+
+        if (!('IntersectionObserver' in window)) {
+            elements.forEach(element => element.classList.add('visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        elements.forEach(element => observer.observe(element));
+    })();
+</script>
 </body>
-
 </html>
+
